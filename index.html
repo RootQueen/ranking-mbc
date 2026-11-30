@@ -759,7 +759,7 @@ function render(){
   $("stats").innerHTML=[[fmt(list.length),"clubes en el ranking"],[regs+" de "+N_REG,"regiones participando"],[list[0]?fmt(list[0].puntos):"—","puntaje más alto"]]
     .map(([v,l])=>'<div class="stat"><span class="v">'+v+'</span><span class="l">'+l+'</span></div>').join("");
 
-  const N=10; // Los 3 ministerios muestran los 10 primeros puestos
+  const N=S.area==="conquistadores"?30:10; // Conquistadores: 30 primeros puestos; Aventureros y Ministerio Joven: 10
   $("topLead").textContent="Los "+N+" primeros lugares de toda la Misión Boliviana Central.";
   const lg=$("mvLegend");
   const PF=S.prevFecha&&typeof S.prevFecha==="object"?S.prevFecha[S.area]:S.prevFecha;
@@ -773,7 +773,7 @@ function render(){
     const max=top[0].puntos||1;
     let h='<div class="rank-note top-note" role="note"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6M12 7.5v.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>'+
       '<p><b>Nota:</b> en caso de empate en la puntuación, se ubica primero <b>el club que subió primero sus informes</b> al sistema.</p></div>';
-    h+='<div class="list top10 shine-list"><div class="top10-head"><span>Los 10 primeros lugares</span><span>Puntos</span></div>'+top.map((c,i)=>row(c,i+1,max)).join("")+'</div>';
+    h+='<div class="list top10 shine-list"><div class="top10-head"><span>Los '+N+' primeros lugares</span><span>Puntos</span></div>'+top.map((c,i)=>row(c,i+1,max)).join("")+'</div>';
     $("top").innerHTML=h;
   }
 
